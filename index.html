@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego de Recetas - Gachas Manchegas</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #fff7ec;
+    text-align: center;
+    padding: 30px;
+  }
+  h1 {
+    color: #d35400;
+  }
+  .ingrediente {
+    margin: 5px;
+    padding: 10px 15px;
+    background: #f39c12;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .ingrediente:hover {
+    background: #e67e22;
+  }
+  .ingrediente.seleccionado {
+    background: #27ae60;
+  }
+  #cocinar {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  #resultado {
+    margin-top: 30px;
+  }
+  #resultado img {
+    width: 250px;
+    margin-top: 15px;
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🥣 Juego de Recetas: Gachas Manchegas</h1>
+<p>Selecciona los ingredientes correctos para preparar las gachas manchegas:</p>
+
+<!-- Ingredientes -->
+<div id="ingredientes">
+  <button class="ingrediente">Harina de almortas</button>
+  <button class="ingrediente">Tocino</button>
+  <button class="ingrediente">Chorizo</button>
+  <button class="ingrediente">Ajo</button>
+  <button class="ingrediente">Pimentón</button>
+  <button class="ingrediente">Chocolate</button>
+  <button class="ingrediente">Lechuga</button>
+</div>
+
+<!-- Botón para cocinar -->
+<button id="cocinar">Cocinar</button>
+
+<!-- Resultado -->
+<div id="resultado"></div>
+
+<script>
+  const ingredientes = document.querySelectorAll(".ingrediente");
+  const cocinarBtn = document.getElementById("cocinar");
+  const resultado = document.getElementById("resultado");
+
+  // Ingredientes correctos para las gachas manchegas
+  const recetaCorrecta = ["Harina de almortas", "Tocino", "Chorizo", "Ajo", "Pimentón"];
+
+  // Permite seleccionar los ingredientes
+  ingredientes.forEach(boton => {
+    boton.addEventListener("click", () => {
+      boton.classList.toggle("seleccionado");
+    });
+  });
+
+  // Al hacer clic en "Cocinar"
+  cocinarBtn.addEventListener("click", () => {
+    const seleccionados = Array.from(document.querySelectorAll(".seleccionado")).map(b => b.textContent);
+
+    // Comprobar si los seleccionados son exactamente los correctos
+    const correcto = recetaCorrecta.every(ing => seleccionados.includes(ing)) && seleccionados.length === recetaCorrecta.length;
+
+    if (correcto) {
+      resultado.innerHTML = `
+        <h2>¡Gachas Manchegas Listas! 😋</h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gachas_manchegas.jpg" alt="Gachas Manchegas">
+        <p>Las gachas están listas. Se comen directamente de la sartén con pan y vino tinto 🍷.</p>
+      `;
+    } else {
+      resultado.innerHTML = `
+        <h2>❌ Esa combinación no sirve...</h2>
+        <p>Intenta otra vez con los ingredient
